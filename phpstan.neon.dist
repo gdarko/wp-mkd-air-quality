@@ -1,0 +1,15 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	paths:
+		- src
+		- templates
+		- wp-mkd-air-quality.php
+		- uninstall.php
+	tmpDir: .phpstan-cache
+	treatPhpDocTypesAsCertain: false
+	scanFiles:
+		# Elementor is optional: a minimal stub of the API the widgets use.
+		- tests/stubs/elementor.php

@@ -1,0 +1,159 @@
+name: Release
+
+# Tags (version markers in the files always carry the plain X.Y.Z):
+#
+#   vX.Y.Z           GitHub release + full WordPress.org deploy (trunk and tags/X.Y.Z)
+#   vX.Y.Z-rc.N      GitHub pre-release + WordPress.org tags/X.Y.Z-rc.N only; trunk and the
+#                    live Stable tag stay untouched, so nobody auto-updates to it
+#   vX.Y.Z-alpha.N   GitHub pre-release only (also -beta and -test)
+#
+# Needs the SVN_USERNAME and SVN_PASSWORD repository secrets for WordPress.org; without them
+# the WordPress.org steps are skipped.
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+env:
+  SLUG: wp-mkd-air-quality
+  TITLE: MKD Air Quality
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the release version
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          base="$(sed -E 's/-(test|alpha|beta|rc)[.0-9]*$//' <<< "${version}")"
+          if [[ ! "${base}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::${version} is not X.Y.Z with an optional -alpha, -beta, -rc or -test suffix."
+            exit 1
+          fi
+          {
+            echo "version=${version}"
+            echo "base=${base}"
+            if [[ "${version}" != "${base}" ]]; then echo "prerelease=true"; else echo "prerelease=false"; fi
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check version markers
+        env:
+          BASE: ${{ steps.version.outputs.base }}
+        run: |
+          failed=0
+          expect() {
+            if [[ "$2" != "$3" ]]; then echo "::error::$1 is '$2', expected '$3'."; failed=1; else echo "ok   $1 = $2"; fi
+          }
+          expect "Version header" "$(grep -m1 -Po 'Version:\s*\K\S+' "${SLUG}.php")" "${BASE}"
+          expect "Plugin::VERSION" "$(grep -m1 -Po "VERSION = '\K[^']+" src/Plugin.php)" "${BASE}"
+          expect "readme.txt Stable tag" "$(grep -m1 -iPo '^Stable tag:\s*\K\S+' readme.txt)" "${BASE}"
+          expect "package.json version" "$(jq -r .version package.json)" "${BASE}"
+          exit "${failed}"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Build
+        run: bash tools/release-build.sh
+
+      - name: Package
+        id: package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist
+          zip="dist/${SLUG}-${VERSION}.zip"
+          (cd build && zip -qr "../${zip}" "${SLUG}")
+          unzip -tq "${zip}"
+          echo "zip=${zip}" >> "$GITHUB_OUTPUT"
+
+      - name: Choose the WordPress.org deployment
+        id: wporg
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [[ -z "${SVN_USERNAME}" || -z "${SVN_PASSWORD}" ]]; then
+            echo "::notice::SVN_USERNAME or SVN_PASSWORD is not set; skipping WordPress.org."
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          elif [[ "${VERSION}" =~ -(test|alpha|beta) ]]; then
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          elif [[ "${VERSION}" =~ -rc ]]; then
+            echo "mode=rc-tag-only" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Deploys build/<slug> to trunk, copies it to tags/X.Y.Z and syncs .wordpress-org/.
+      - name: Deploy to WordPress.org
+        if: steps.wporg.outputs.mode == 'full'
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          BUILD_DIR: ${{ github.workspace }}/build/${{ env.SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - name: Publish the release candidate as a WordPress.org SVN tag
+        if: steps.wporg.outputs.mode == 'rc-tag-only'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -eo pipefail
+          base_url="https://plugins.svn.wordpress.org/${SLUG}"
+          tag_url="${base_url}/tags/${VERSION}"
+          svn_dir="${RUNNER_TEMP}/svn"
+          command -v svn >/dev/null || { sudo apt-get update -y && sudo apt-get install -y subversion; }
+          if svn ls "${tag_url}" --non-interactive >/dev/null 2>&1; then
+            echo "tags/${VERSION} already exists; nothing to do."
+            exit 0
+          fi
+          # Build the tag in a trunk working copy and copy it to tags/ in one commit; trunk is never committed.
+          svn checkout --quiet "${base_url}/trunk" "${svn_dir}"
+          rsync -rc --delete --exclude .svn "build/${SLUG}/" "${svn_dir}/"
+          sed -i "s/^Stable tag:.*/Stable tag: ${VERSION}/I" "${svn_dir}/readme.txt"
+          svn add --force --quiet "${svn_dir}"
+          svn status "${svn_dir}" | { grep '^!' || true; } | cut -c9- | while IFS= read -r missing; do svn rm --quiet "${missing}@"; done
+          for attempt in 1 2 3; do
+            if svn copy "${svn_dir}" "${tag_url}" -m "Tag ${VERSION} (pre-release; trunk untouched)" \
+                --no-auth-cache --non-interactive --username "${SVN_USERNAME}" --password "${SVN_PASSWORD}"; then
+              break
+            fi
+            sleep 20
+            svn ls "${tag_url}/${SLUG}.php" --non-interactive >/dev/null 2>&1 && break
+            (( attempt == 3 )) && { echo "::error::tags/${VERSION} did not land."; exit 1; }
+            svn cleanup "${svn_dir}"
+          done
+
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: ${{ env.TITLE }} ${{ steps.version.outputs.version }}
+          files: ${{ steps.package.outputs.zip }}
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
+
+      - name: Summary
+        run: |
+          {
+            echo "## ${TITLE} ${{ steps.version.outputs.version }}"
+            echo "- Zip: \`${{ steps.package.outputs.zip }}\`"
+            case "${{ steps.wporg.outputs.mode }}" in
+              full)        echo "- WordPress.org: trunk and tags/${{ steps.version.outputs.version }} (live)" ;;
+              rc-tag-only) echo "- WordPress.org: tags/${{ steps.version.outputs.version }} only" ;;
+              *)           echo "- WordPress.org: skipped" ;;
+            esac
+          } >> "$GITHUB_STEP_SUMMARY"

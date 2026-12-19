@@ -1,0 +1,21 @@
+# Dependencies and build output (CI builds assets for releases)
+/node_modules/
+/vendor/
+/assets/build/
+/build/
+
+# Tooling caches
+/.phpunit.cache/
+/.phpcs-cache
+/.phpstan-cache/
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local agent files never ship
+/.claude/
+/CLAUDE.local.md
+/dist/

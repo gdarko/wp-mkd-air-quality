@@ -1,0 +1,42 @@
+{
+  "name": "wp-mkd-air-quality",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Air quality from the Macedonian national monitoring network for WordPress.",
+  "author": "Darko Gjorgjijoski",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://wordpress.org/plugins/wp-mkd-air-quality/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gdarko/wp-mkd-air-quality.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "wp-scripts build --webpack-src-dir=assets/src",
+    "start": "wp-scripts start --webpack-src-dir=assets/src",
+    "typecheck": "tsc --noEmit",
+    "lint:js": "wp-scripts lint-js assets/src",
+    "lint:css": "wp-scripts lint-style \"assets/src/**/*.css\"",
+    "format": "wp-scripts format assets/src"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wordpress/api-fetch": "^8.4.1",
+    "@wordpress/block-editor": "^20.3.1",
+    "@wordpress/blocks": "^17.4.1",
+    "@wordpress/components": "^45.2.1",
+    "@wordpress/compose": "^9.4.1",
+    "@wordpress/element": "^10.4.1",
+    "@wordpress/i18n": "^7.4.1",
+    "@wordpress/scripts": "^38.0.1",
+    "@wordpress/server-side-render": "^7.4.1",
+    "typescript": "^7.1.2"
+  }
+}

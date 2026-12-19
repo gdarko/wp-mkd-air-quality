@@ -1,0 +1,136 @@
+.mkdaiq-admin {
+	max-width: 1200px;
+}
+
+.mkdaiq-admin__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 16px 0 8px;
+}
+
+.mkdaiq-admin__head h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	font-weight: 400;
+}
+
+.mkdaiq-admin__head small {
+	margin-left: 6px;
+	color: #757575;
+	font-size: 13px;
+}
+
+.mkdaiq-admin__tabs .components-tab-panel__tabs {
+	margin-bottom: 20px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.mkdaiq-admin__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 20px;
+	align-items: start;
+	margin-bottom: 16px;
+}
+
+.mkdaiq-admin h2 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mkdaiq-admin__fields,
+.mkdaiq-admin .components-card__body.mkdaiq-admin__fields {
+	display: grid;
+	gap: 20px;
+}
+
+.mkdaiq-admin__builder {
+	display: grid;
+	grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+
+	.mkdaiq-admin__builder {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.mkdaiq-admin__preview {
+	display: grid;
+	gap: 20px;
+}
+
+.mkdaiq-admin__code {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 8px 8px 12px;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.mkdaiq-admin__code code {
+	flex: 1;
+	padding: 0;
+	background: none;
+	overflow-wrap: anywhere;
+}
+
+.mkdaiq-admin__live {
+	min-height: 120px;
+}
+
+.mkdaiq-admin__health {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 0;
+}
+
+.mkdaiq-admin__health::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #d63638;
+}
+
+.mkdaiq-admin__health.is-ok::before {
+	background: #00a32a;
+}
+
+.mkdaiq-admin__stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: 10px;
+	margin: 16px 0;
+}
+
+.mkdaiq-admin__stats div {
+	padding: 10px;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.mkdaiq-admin__stats dt {
+	color: #757575;
+	font-size: 12px;
+}
+
+.mkdaiq-admin__stats dd {
+	margin: 2px 0 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.mkdaiq-admin__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
