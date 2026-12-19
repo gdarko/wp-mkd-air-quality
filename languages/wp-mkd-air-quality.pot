@@ -1,271 +1,1161 @@
-#, fuzzy
+# Copyright (C) 2026 Darko Gjorgjijoski
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MKD Air Quality\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-25 11:09+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.3.1; wp-5.3.2"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-19T02:13:54+00:00\n"
+"Project-Id-Version: MKD Air Quality – Macedonian Air Pollution Map & Index 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-mkd-air-quality/\n"
+"X-Domain: wp-mkd-air-quality\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: admin/class-mkd-air-quality-admin.php:93
-msgid "AIR Quality (MK)"
+#. Plugin Name of the plugin
+#: wp-mkd-air-quality.php:3
+msgid "MKD Air Quality – Macedonian Air Pollution Map & Index"
 msgstr ""
 
-#: admin/class-mkd-air-quality-admin.php:111
-msgid "Settings saved successfully"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:115
-msgid "Cache purged successfully"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:129
-msgid "Settings"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:133
-msgid "Language"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:137
-msgid "Default"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:139
-msgid "Македонски"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:147
-msgid "Save settings"
-msgstr ""
-
-#: admin/class-mkd-air-quality-admin.php:148
-msgid "Purge cache"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:117
-msgid "Not measured"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:118
-msgid "No measurements found."
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:119
-msgid "Unable to initialize the Air Quality element."
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:331
-msgid "Last Value"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:333
-msgid "Average Value"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:336
-msgid "Daily"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:338
-msgid "Weekly"
-msgstr ""
-
-#: public/class-mkd-air-quality-public.php:340
-msgid "Monthly"
-msgstr ""
-
-#: includes/data/regions.php:5
-msgid "Skopje Region"
-msgstr ""
-
-#: includes/data/regions.php:18
-msgid "Western Region"
-msgstr ""
-
-#: includes/data/regions.php:29
-msgid "Eastern Region"
-msgstr ""
-
-#: includes/data/stations.php:10
-msgid "Centar"
-msgstr ""
-
-#: includes/data/stations.php:15
-msgid "Karpos"
-msgstr ""
-
-#: includes/data/stations.php:20
-msgid "Gazi Baba"
-msgstr ""
-
-#: includes/data/stations.php:25
-msgid "Lisice"
-msgstr ""
-
-#: includes/data/stations.php:30
-msgid "Rektorat"
-msgstr ""
-
-#: includes/data/stations.php:35
-msgid "Miladinovci"
-msgstr ""
-
-#: includes/data/stations.php:45
-msgid "Gjorce Petrov"
-msgstr ""
-
-#: includes/data/stations.php:50
-msgid "Bitola 1"
-msgstr ""
-
-#: includes/data/stations.php:55
-msgid "Bitola 2"
-msgstr ""
-
-#: includes/data/stations.php:60
-msgid "Kicevo"
-msgstr ""
-
-#: includes/data/stations.php:65
-msgid "Lazaropole"
-msgstr ""
-
-#: includes/data/stations.php:70
-msgid "Tetovo"
-msgstr ""
-
-#: includes/data/stations.php:75
-msgid "Gostivar"
-msgstr ""
-
-#: includes/data/stations.php:80
-msgid "Strumica"
-msgstr ""
-
-#: includes/data/stations.php:85
-msgid "Veles 2"
-msgstr ""
-
-#: includes/data/stations.php:90
-msgid "Kocani"
-msgstr ""
-
-#: includes/data/stations.php:95
-msgid "Kavadarci"
-msgstr ""
-
-#: includes/data/stations.php:100
-msgid "Kumanovo"
-msgstr ""
-
-#: includes/data/units.php:16
-msgid "Carbon Monoxide (CO)"
-msgstr ""
-
-#: includes/data/units.php:22 includes/data/units.php:61
-#: includes/data/units.php:100 includes/data/units.php:139
-#: includes/data/units.php:178 includes/data/units.php:217
-#: includes/data/units.php:256
-msgid "Very low"
-msgstr ""
-
-#: includes/data/units.php:28 includes/data/units.php:67
-#: includes/data/units.php:106 includes/data/units.php:145
-#: includes/data/units.php:184 includes/data/units.php:223
-#: includes/data/units.php:262
-msgid "Low"
-msgstr ""
-
-#: includes/data/units.php:34 includes/data/units.php:73
-#: includes/data/units.php:112 includes/data/units.php:151
-#: includes/data/units.php:190 includes/data/units.php:229
-#: includes/data/units.php:268
-msgid "Medium"
-msgstr ""
-
-#: includes/data/units.php:40 includes/data/units.php:79
-#: includes/data/units.php:118 includes/data/units.php:157
-#: includes/data/units.php:196 includes/data/units.php:235
-#: includes/data/units.php:274
-msgid "High"
-msgstr ""
-
-#: includes/data/units.php:46 includes/data/units.php:85
-#: includes/data/units.php:124 includes/data/units.php:163
-#: includes/data/units.php:202 includes/data/units.php:241
-#: includes/data/units.php:280
-msgid "Very High"
-msgstr ""
-
-#: includes/data/units.php:55
-msgid "Nitrogen Dioxide (NO2)"
-msgstr ""
-
-#: includes/data/units.php:94
-msgid "Ozone (O3)"
-msgstr ""
-
-#: includes/data/units.php:133
-msgid "Particulate Matter (PM10)"
-msgstr ""
-
-#: includes/data/units.php:172
-msgid "Particulate matter (PM10) Daily"
-msgstr ""
-
-#: includes/data/units.php:211
-msgid "Particulate Matter (PM2.5)"
-msgstr ""
-
-#: includes/data/units.php:250
-msgid "Sulfur Dioxide (SO2)"
-msgstr ""
-
-#: public/partials/linechart.php:22
-msgid "Station:"
-msgstr ""
-
-#: public/partials/map.php:13
-msgid "Unit:"
-msgstr ""
-
-#: public/partials/rank.php:19
-msgid "Station"
-msgstr ""
-
-#: public/partials/rank.php:20
-msgid "Value"
-msgstr ""
-
-#: public/partials/rank.php:45
-msgid "No data available."
-msgstr ""
-
-#. Name of the plugin
-msgid "MKD Air Quality"
+#. Plugin URI of the plugin
+#: wp-mkd-air-quality.php:4
+msgid "https://wordpress.org/plugins/wp-mkd-air-quality/"
 msgstr ""
 
 #. Description of the plugin
-msgid "Display the AIR quality information for Macedonia on your website."
-msgstr ""
-
-#. URI of the plugin
-msgid "https://darkog.com/air/"
+#: wp-mkd-air-quality.php:5
+msgid "Live air quality from the Macedonian national monitoring network: station cards, badges, maps, charts, rankings, a clean air finder and AI bulletins as blocks, shortcodes and Elementor widgets."
 msgstr ""
 
 #. Author of the plugin
+#: wp-mkd-air-quality.php:9
 msgid "Darko Gjorgjijoski"
 msgstr ""
 
 #. Author URI of the plugin
+#: wp-mkd-air-quality.php:10
 msgid "https://darkog.com"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:90
+#: src/Admin/SiteHealth.php:56
+#: assets/build/admin.js:6
+msgid "MKD Air Quality"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:91
+#: src/Integrations/Blocks.php:109
+#: src/Integrations/Elementor/Integration.php:37
+#: assets/build/admin.js:4
+msgid "Air Quality"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:95
+#: src/View/Assets.php:162
+msgid "Loading…"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:152
+#: assets/build/admin.js:6
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SiteHealth.php:35
+#: src/Admin/SiteHealth.php:53
+msgid "Air quality data is up to date"
+msgstr ""
+
+#: src/Admin/SiteHealth.php:59
+msgid "Readings from the national monitoring network are synced every hour."
+msgstr ""
+
+#: src/Admin/SiteHealth.php:60
+msgid "Open the air quality settings"
+msgstr ""
+
+#: src/Admin/SiteHealth.php:66
+msgid "Air quality data is not updating"
+msgstr ""
+
+#: src/Admin/SiteHealth.php:68
+msgid "The plugin has not loaded data from the air quality portal yet."
+msgstr ""
+
+#. translators: %s: time since the last successful sync, e.g. "3 hours".
+#: src/Admin/SiteHealth.php:71
+#, php-format
+msgid "The last successful sync was %s ago."
+msgstr ""
+
+#. translators: %s: error message.
+#: src/Admin/SiteHealth.php:76
+#, php-format
+msgid "Last error: %s"
+msgstr ""
+
+#: src/Ai/Abilities.php:63
+msgid "Air quality"
+msgstr ""
+
+#: src/Ai/Abilities.php:64
+msgid "Air quality measurements from the Macedonian national monitoring network."
+msgstr ""
+
+#: src/Ai/Abilities.php:91
+msgid "Station id or name (Macedonian or English), a region (Skopje, Western, Eastern), \"all\", or several separated by commas."
+msgstr ""
+
+#: src/Ai/Abilities.php:95
+msgid "Day as YYYY-MM-DD. Omit for the latest hour; past days return daily averages."
+msgstr ""
+
+#: src/Ai/Abilities.php:101
+msgid "List air quality stations"
+msgstr ""
+
+#: src/Ai/Abilities.php:102
+msgid "Lists the Macedonian air quality monitoring stations with their city, region, coordinates and the pollutants they measure."
+msgstr ""
+
+#: src/Ai/Abilities.php:118
+msgid "Get air quality"
+msgstr ""
+
+#: src/Ai/Abilities.php:119
+msgid "Returns the air quality index level (European Air Quality Index: Good, Fair, Moderate, Poor, Very poor, Extremely poor), the main pollutant, concentrations and official health advice at Macedonian monitoring stations, for the latest hour or a past day."
+msgstr ""
+
+#: src/Ai/Abilities.php:138
+msgid "Get air quality history"
+msgstr ""
+
+#: src/Ai/Abilities.php:139
+msgid "Returns hourly values or daily averages of one pollutant at one or more stations over the day, week or month ending on a date."
+msgstr ""
+
+#: src/Ai/Abilities.php:173
+msgid "Rank stations by pollution"
+msgstr ""
+
+#: src/Ai/Abilities.php:174
+msgid "Ranks stations from the most to the least polluted, by the overall index or one pollutant, using the latest value or the average over a period."
+msgstr ""
+
+#: src/Ai/Abilities.php:212
+msgid "Find places with clean air"
+msgstr ""
+
+#: src/Ai/Abilities.php:213
+msgid "Finds the Macedonian towns where the air is clean now, with how many of the last days it was clean and their coordinates, to help plan a trip, a hike or a day outside. A town counts only as clean as its most polluted station."
+msgstr ""
+
+#: src/Ai/Abilities.php:222
+msgid "Worst level that still counts as clean."
+msgstr ""
+
+#. translators: %d: number of stations.
+#: src/Ai/Bulletin.php:232
+#, php-format
+msgid "The air is clean: the %d station reporting shows good to moderate air quality."
+msgid_plural "The air is clean: all %d stations reporting show good to moderate air quality."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of polluted stations (the plural form follows it), 2: number of stations reporting.
+#: src/Ai/Bulletin.php:235
+#, php-format
+msgid "%1$d of %2$d stations shows poor air quality or worse."
+msgid_plural "%1$d of %2$d stations show poor air quality or worse."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: station, 2: level, 3: pollutant, 4: concentration, 5: unit.
+#: src/Ai/Bulletin.php:241
+#, php-format
+msgid "It is worst at %1$s (%2$s), where %3$s reaches %4$s %5$s."
+msgstr ""
+
+#. translators: 1: station, 2: level.
+#: src/Ai/Bulletin.php:245
+#, php-format
+msgid "The cleanest air is at %1$s (%2$s)."
+msgstr ""
+
+#. translators: %s: health advice.
+#: src/Ai/Bulletin.php:251
+#, php-format
+msgid "Advice for sensitive groups: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/Api/PortalClient.php:132
+#, php-format
+msgid "The air quality portal answered with HTTP %d."
+msgstr ""
+
+#: src/Api/PortalClient.php:137
+msgid "The air quality portal sent an unexpected response."
+msgstr ""
+
+#: src/Domain/Level.php:54
+msgid "Good"
+msgstr ""
+
+#: src/Domain/Level.php:55
+msgid "Fair"
+msgstr ""
+
+#: src/Domain/Level.php:56
+msgid "Moderate"
+msgstr ""
+
+#: src/Domain/Level.php:57
+msgid "Poor"
+msgstr ""
+
+#: src/Domain/Level.php:58
+msgid "Very poor"
+msgstr ""
+
+#: src/Domain/Level.php:59
+msgid "Extremely poor"
+msgstr ""
+
+#: src/Domain/Level.php:89
+#: src/Domain/Level.php:101
+msgid "The air quality is good. Enjoy your usual outdoor activities."
+msgstr ""
+
+#: src/Domain/Level.php:90
+#: src/Domain/Level.php:102
+msgid "Enjoy your usual outdoor activities."
+msgstr ""
+
+#: src/Domain/Level.php:91
+msgid "Consider reducing intense activities outdoors if you experience symptoms such as sore eyes, a cough or a sore throat."
+msgstr ""
+
+#: src/Domain/Level.php:92
+msgid "Reduce physical activities outdoors."
+msgstr ""
+
+#: src/Domain/Level.php:103
+msgid "Consider reducing intense outdoor activities if you experience symptoms."
+msgstr ""
+
+#: src/Domain/Level.php:104
+msgid "Consider reducing physical activities, particularly outdoors, especially if you experience symptoms."
+msgstr ""
+
+#: src/Domain/Level.php:105
+msgid "Reduce physical activities, particularly outdoors, especially if you experience symptoms."
+msgstr ""
+
+#: src/Domain/Level.php:106
+msgid "Avoid physical activities outdoors."
+msgstr ""
+
+#: src/Domain/Period.php:48
+msgid "Day"
+msgstr ""
+
+#: src/Domain/Period.php:49
+msgid "Week"
+msgstr ""
+
+#: src/Domain/Period.php:50
+msgid "Month"
+msgstr ""
+
+#: src/Domain/Pollutant.php:90
+msgid "Particulate matter (PM10)"
+msgstr ""
+
+#: src/Domain/Pollutant.php:91
+msgid "Fine particulate matter (PM2.5)"
+msgstr ""
+
+#: src/Domain/Pollutant.php:92
+msgid "Nitrogen dioxide (NO₂)"
+msgstr ""
+
+#: src/Domain/Pollutant.php:93
+msgid "Ozone (O₃)"
+msgstr ""
+
+#: src/Domain/Pollutant.php:94
+msgid "Sulphur dioxide (SO₂)"
+msgstr ""
+
+#: src/Domain/Pollutant.php:95
+msgid "Carbon monoxide (CO)"
+msgstr ""
+
+#: src/Integrations/Elementor/Widget.php:117
+#: assets/build/editor.js:1
+msgid "Content"
+msgstr ""
+
+#: src/Integrations/Elementor/Widget.php:118
+#: assets/build/admin.js:3
+#: assets/build/editor.js:1
+msgid "Display"
+msgstr ""
+
+#: src/Integrations/Elementor/Widget.php:176
+#: src/View/AbstractComponent.php:203
+#: src/View/AbstractComponent.php:295
+#: assets/build/admin.js:1
+#: assets/build/editor.js:1
+msgid "Default from the settings"
+msgstr ""
+
+#: src/Integrations/Elementor/Widget.php:185
+msgid "Empty shows every station."
+msgstr ""
+
+#: src/Integrations/Elementor/Widget.php:186
+#: src/View/AbstractComponent.php:149
+msgid "Empty uses the default station from the settings."
+msgstr ""
+
+#: src/Rest/AdminController.php:164
+msgid "Another sync is running. Try again in a minute."
+msgstr ""
+
+#: src/Rest/PublicController.php:57
+msgid "Day as Y-m-d; empty for the latest data."
+msgstr ""
+
+#: src/Rest/PublicController.php:159
+msgid "Unknown station."
+msgstr ""
+
+#: src/View/AbstractComponent.php:147
+#: src/View/Assets.php:168
+#: templates/chart.php:21
+msgid "Station"
+msgstr ""
+
+#: src/View/AbstractComponent.php:164
+msgid "Station or town"
+msgstr ""
+
+#: src/View/AbstractComponent.php:166
+msgid "A town with several stations, such as Bitola, shows the most polluted one. Empty uses the default station from the settings."
+msgstr ""
+
+#: src/View/AbstractComponent.php:183
+#: assets/build/admin.js:6
+msgid "Stations"
+msgstr ""
+
+#: src/View/AbstractComponent.php:185
+msgid "Station ids or names separated by commas, a region (Skopje, Western, Eastern) or \"all\"."
+msgstr ""
+
+#: src/View/AbstractComponent.php:209
+#: src/View/Assets.php:171
+#: src/View/Components/Rank.php:159
+msgid "Air quality index"
+msgstr ""
+
+#: src/View/AbstractComponent.php:223
+#: src/View/Assets.php:169
+msgid "Pollutant"
+msgstr ""
+
+#: src/View/AbstractComponent.php:250
+#: src/View/Assets.php:170
+msgid "Period"
+msgstr ""
+
+#: src/View/AbstractComponent.php:272
+msgid "Date"
+msgstr ""
+
+#: src/View/AbstractComponent.php:274
+msgid "Empty shows the latest data. Past days show daily averages."
+msgstr ""
+
+#: src/View/AbstractComponent.php:290
+#: assets/build/admin.js:3
+msgid "Colour scheme"
+msgstr ""
+
+#: src/View/AbstractComponent.php:299
+#: assets/build/admin.js:3
+msgid "Light"
+msgstr ""
+
+#: src/View/AbstractComponent.php:303
+#: assets/build/admin.js:3
+msgid "Dark"
+msgstr ""
+
+#: src/View/AbstractComponent.php:307
+msgid "Follow the visitor's device"
+msgstr ""
+
+#. translators: 1: town, 2: number of stations.
+#: src/View/AbstractComponent.php:352
+#, php-format
+msgid "%1$s (%2$d station)"
+msgid_plural "%1$s (%2$d stations)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/View/Assets.php:158
+msgid "Index"
+msgstr ""
+
+#: src/View/Assets.php:159
+#: src/View/Presenter.php:87
+msgid "No data"
+msgstr ""
+
+#: src/View/Assets.php:160
+msgid "Close"
+msgstr ""
+
+#: src/View/Assets.php:161
+msgid "Daily average"
+msgstr ""
+
+#: src/View/Assets.php:163
+msgid "The data could not be loaded. Please try again later."
+msgstr ""
+
+#: src/View/Assets.php:164
+msgid "Air quality map of the Macedonian monitoring stations"
+msgstr ""
+
+#. translators: 1: pollutant, 2: first date, 3: last date.
+#: src/View/Assets.php:166
+#, php-format
+msgid "%1$s from %2$s to %3$s"
+msgstr ""
+
+#: src/View/Assets.php:167
+msgid "Show the whole country"
+msgstr ""
+
+#: src/View/Assets.php:172
+msgid "Finding you…"
+msgstr ""
+
+#: src/View/Assets.php:173
+msgid "Your location is not available, so the places stay in their order."
+msgstr ""
+
+#: src/View/Assets.php:174
+msgid "Sorted by distance from you. Your location stays in your browser."
+msgstr ""
+
+#. translators: %s: distance in kilometres.
+#: src/View/Assets.php:176
+#, php-format
+msgid "%s km"
+msgstr ""
+
+#: src/View/Components/Badge.php:34
+msgid "Air quality: badge"
+msgstr ""
+
+#: src/View/Components/Badge.php:41
+msgid "A tiny live badge with the air quality of one station or town, for headers, sidebars and local sites."
+msgstr ""
+
+#: src/View/Components/Badge.php:61
+msgid "Label"
+msgstr ""
+
+#: src/View/Components/Badge.php:63
+msgid "Shown instead of the station or town name, e.g. \"Air in Bitola\"."
+msgstr ""
+
+#: src/View/Components/Badge.php:69
+msgid "Link"
+msgstr ""
+
+#: src/View/Components/Badge.php:71
+msgid "Optional address the badge links to, such as a page with the full station card."
+msgstr ""
+
+#: src/View/Components/Badge.php:78
+msgid "Style"
+msgstr ""
+
+#: src/View/Components/Badge.php:83
+msgid "Pill"
+msgstr ""
+
+#: src/View/Components/Badge.php:87
+msgid "Inline text"
+msgstr ""
+
+#: src/View/Components/Badge.php:96
+msgid "Show the main pollutant"
+msgstr ""
+
+#. translators: %s: date and time of the reading.
+#: src/View/Components/Badge.php:126
+#: src/View/Components/BulletinCard.php:114
+#: src/View/Components/CleanAirList.php:216
+#: src/View/Components/StationCard.php:109
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %s: station name.
+#: src/View/Components/Badge.php:130
+#, php-format
+msgid "Most polluted station: %s"
+msgstr ""
+
+#: src/View/Components/BulletinCard.php:62
+msgid "Air quality: bulletin"
+msgstr ""
+
+#: src/View/Components/BulletinCard.php:69
+msgid "A short written summary of the latest hour, optionally written by your AI connector."
+msgstr ""
+
+#: src/View/Components/BulletinCard.php:89
+#: src/View/Components/CleanAirList.php:149
+msgid "Show the heading"
+msgstr ""
+
+#: src/View/Components/BulletinCard.php:110
+msgid "Air quality now"
+msgstr ""
+
+#: src/View/Components/Chart.php:44
+msgid "Air quality: chart"
+msgstr ""
+
+#: src/View/Components/Chart.php:51
+msgid "Pollutant levels over a day, a week or a month, at one or more stations."
+msgstr ""
+
+#: src/View/Components/Chart.php:66
+msgid "One or more stations separated by commas. Empty uses the default station from the settings."
+msgstr ""
+
+#: src/View/Components/Chart.php:73
+msgid "Resolution"
+msgstr ""
+
+#: src/View/Components/Chart.php:78
+msgid "Automatic"
+msgstr ""
+
+#: src/View/Components/Chart.php:82
+msgid "Hourly values"
+msgstr ""
+
+#: src/View/Components/Chart.php:86
+msgid "Daily averages"
+msgstr ""
+
+#: src/View/Components/Chart.php:95
+msgid "Let visitors switch station, pollutant and period"
+msgstr ""
+
+#: src/View/Components/Chart.php:104
+msgid "Show dates on the time axis"
+msgstr ""
+
+#: src/View/Components/Chart.php:112
+msgid "Show index level bands"
+msgstr ""
+
+#: src/View/Components/Chart.php:120
+#: src/View/Components/Map.php:84
+msgid "Height (px)"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:71
+msgid "Air quality: clean air"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:78
+msgid "Towns where the air is clean right now and over the last days, to plan a trip or a day outside."
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:97
+msgid "Counts as clean"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:102
+msgid "Good only"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:106
+msgid "Good or fair"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:110
+msgid "Up to moderate"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:118
+msgid "Days of history"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:120
+msgid "How many past days, today included, the squares show and the ranking considers."
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:124
+msgid "Limit the search, e.g. to a region (Skopje, Western, Eastern). Empty or \"all\" searches the whole country."
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:129
+msgid "Number of places"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:131
+msgid "0 shows every clean place."
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:140
+msgid "Let visitors sort by distance"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:142
+msgid "Uses the visitor’s location in their browser only; it is never sent anywhere."
+msgstr ""
+
+#. translators: 1: number of clean days, 2: number of days.
+#: src/View/Components/CleanAirList.php:202
+#, php-format
+msgid "Clean on %1$d of the last %2$d days"
+msgid_plural "Clean on %1$d of the last %2$d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/View/Components/CleanAirList.php:210
+msgid "Places with good air now"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:211
+msgid "Places with good to moderate air now"
+msgstr ""
+
+#: src/View/Components/CleanAirList.php:212
+msgid "Places with good or fair air now"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/View/Components/CleanAirList.php:227
+#, php-format
+msgid "Squares show the daily air quality of the last %d day, today last."
+msgid_plural "Squares show the daily air quality of the last %d days, today last."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/View/Components/Map.php:36
+msgid "Air quality: map"
+msgstr ""
+
+#: src/View/Components/Map.php:43
+msgid "Map of every Macedonian monitoring station, coloured by air quality."
+msgstr ""
+
+#: src/View/Components/Map.php:65
+msgid "Let visitors switch the pollutant"
+msgstr ""
+
+#: src/View/Components/Map.php:74
+msgid "Zoom"
+msgstr ""
+
+#: src/View/Components/Map.php:86
+msgid "0 uses the height from the settings."
+msgstr ""
+
+#: src/View/Components/Rank.php:38
+msgid "Air quality: ranking"
+msgstr ""
+
+#: src/View/Components/Rank.php:45
+msgid "Stations ranked from the most to the least polluted."
+msgstr ""
+
+#: src/View/Components/Rank.php:66
+msgid "Value"
+msgstr ""
+
+#: src/View/Components/Rank.php:71
+#: src/View/Components/Rank.php:169
+msgid "Latest value"
+msgstr ""
+
+#: src/View/Components/Rank.php:75
+msgid "Average over the period"
+msgstr ""
+
+#: src/View/Components/Rank.php:85
+msgid "Order"
+msgstr ""
+
+#: src/View/Components/Rank.php:90
+msgid "Most polluted first"
+msgstr ""
+
+#: src/View/Components/Rank.php:94
+msgid "Cleanest first"
+msgstr ""
+
+#: src/View/Components/Rank.php:108
+msgid "Number of stations"
+msgstr ""
+
+#: src/View/Components/Rank.php:110
+msgid "0 shows every station."
+msgstr ""
+
+#: src/View/Components/Rank.php:161
+#: assets/build/admin.js:6
+msgid "Latest hour"
+msgstr ""
+
+#: src/View/Components/Rank.php:164
+msgid "Average over the day"
+msgstr ""
+
+#: src/View/Components/Rank.php:165
+msgid "Average over the week"
+msgstr ""
+
+#: src/View/Components/Rank.php:166
+msgid "Average over the month"
+msgstr ""
+
+#: src/View/Components/StationCard.php:36
+msgid "Air quality: station"
+msgstr ""
+
+#: src/View/Components/StationCard.php:43
+msgid "Air quality index, health advice and pollutant levels at one monitoring station."
+msgstr ""
+
+#: src/View/Components/StationCard.php:64
+msgid "Show every pollutant"
+msgstr ""
+
+#: src/View/Components/StationCard.php:72
+#: assets/build/admin.js:3
+msgid "Show health advice"
+msgstr ""
+
+#: src/View/Components/StationCard.php:74
+msgid "Can be turned off for the whole site in the settings."
+msgstr ""
+
+#. translators: %s: date.
+#: src/View/Components/StationCard.php:112
+#, php-format
+msgid "Daily average, %s"
+msgstr ""
+
+#: src/View/Presenter.php:122
+msgid "Not part of the index"
+msgstr ""
+
+#: src/View/Presenter.php:178
+msgctxt "month abbreviation"
+msgid "Jan"
+msgstr ""
+
+#: src/View/Presenter.php:179
+msgctxt "month abbreviation"
+msgid "Feb"
+msgstr ""
+
+#: src/View/Presenter.php:180
+msgctxt "month abbreviation"
+msgid "Mar"
+msgstr ""
+
+#: src/View/Presenter.php:181
+msgctxt "month abbreviation"
+msgid "Apr"
+msgstr ""
+
+#: src/View/Presenter.php:182
+msgctxt "month abbreviation"
+msgid "May"
+msgstr ""
+
+#: src/View/Presenter.php:183
+msgctxt "month abbreviation"
+msgid "Jun"
+msgstr ""
+
+#: src/View/Presenter.php:184
+msgctxt "month abbreviation"
+msgid "Jul"
+msgstr ""
+
+#: src/View/Presenter.php:185
+msgctxt "month abbreviation"
+msgid "Aug"
+msgstr ""
+
+#: src/View/Presenter.php:186
+msgctxt "month abbreviation"
+msgid "Sep"
+msgstr ""
+
+#: src/View/Presenter.php:187
+msgctxt "month abbreviation"
+msgid "Oct"
+msgstr ""
+
+#: src/View/Presenter.php:188
+msgctxt "month abbreviation"
+msgid "Nov"
+msgstr ""
+
+#: src/View/Presenter.php:189
+msgctxt "month abbreviation"
+msgid "Dec"
+msgstr ""
+
+#: src/View/Presenter.php:200
+msgctxt "weekday abbreviation"
+msgid "Sun"
+msgstr ""
+
+#: src/View/Presenter.php:201
+msgctxt "weekday abbreviation"
+msgid "Mon"
+msgstr ""
+
+#: src/View/Presenter.php:202
+msgctxt "weekday abbreviation"
+msgid "Tue"
+msgstr ""
+
+#: src/View/Presenter.php:203
+msgctxt "weekday abbreviation"
+msgid "Wed"
+msgstr ""
+
+#: src/View/Presenter.php:204
+msgctxt "weekday abbreviation"
+msgid "Thu"
+msgstr ""
+
+#: src/View/Presenter.php:205
+msgctxt "weekday abbreviation"
+msgid "Fri"
+msgstr ""
+
+#: src/View/Presenter.php:206
+msgctxt "weekday abbreviation"
+msgid "Sat"
+msgstr ""
+
+#. translators: %s: time of day.
+#: src/View/Presenter.php:219
+#, php-format
+msgid "Today, %s"
+msgstr ""
+
+#. translators: 1: date, 2: time of day.
+#: src/View/Presenter.php:222
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: templates/bulletin.php:27
+msgid "Written by AI from the measurements"
+msgstr ""
+
+#: templates/chart.php:22
+msgid "Latest"
+msgstr ""
+
+#: templates/chart.php:23
+msgid "Average"
+msgstr ""
+
+#: templates/chart.php:38
+#: templates/clean-air.php:54
+#: templates/map.php:24
+#: templates/rank.php:38
+#: templates/station-card.php:71
+msgid "Data: Ministry of Environment and Physical Planning"
+msgstr ""
+
+#: templates/clean-air.php:18
+msgid "Where the air is clean"
+msgstr ""
+
+#: templates/clean-air.php:25
+msgid "Nearest first"
+msgstr ""
+
+#: templates/clean-air.php:32
+#: templates/rank.php:21
+msgid "No data for this time."
+msgstr ""
+
+#: templates/clean-air.php:35
+msgid "No place has clean air right now. These are the least polluted:"
+msgstr ""
+
+#: templates/station-card.php:25
+msgid "Live"
+msgstr ""
+
+#: templates/station-card.php:30
+msgid "This station has not reported data for this time."
+msgstr ""
+
+#: templates/station-card.php:38
+msgid "Main pollutant"
+msgstr ""
+
+#: templates/station-card.php:48
+msgid "General population"
+msgstr ""
+
+#: templates/station-card.php:49
+msgid "Sensitive groups"
+msgstr ""
+
+#: wp-mkd-air-quality.php:25
+msgid "MKD Air Quality needs PHP 8.2 or newer. Please ask your host to upgrade PHP."
+msgstr ""
+
+#: assets/build/admin.js:1
+msgid "never"
+msgstr ""
+
+#: assets/build/admin.js:1
+msgid "just now"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: assets/build/admin.js:2
+#, js-format
+msgid "%d min ago"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: assets/build/admin.js:3
+#, js-format
+msgid "%d h ago"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Language for visitors"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Station names, levels and health advice. Admin screens always follow your own language."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Site language"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Default station"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Used by components that do not name a station."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Default pollutant for charts"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Follow the visitor’s device"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "The official advice for the general population and sensitive groups."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Credit the data source"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "A small line naming the Ministry of Environment and Physical Planning under each component."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Map and data"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Map height (px)"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Map tiles"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "An https URL template with {z}, {x} and {y}. OpenStreetMap tiles are free for moderate traffic; busy sites should use their own tile provider."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Map attribution"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Required by most tile providers. Links are allowed."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Keep hourly readings"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Stored in their own table for fast charts. Older dates are still fetched from the portal when someone asks for them."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "1 month"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "3 months"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "1 year"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Forever"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Write bulletins with AI"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "The bulletin component is written by the AI provider set up under Settings → Connectors, once an hour, from the measurements only. Without it, a built-in summary is shown."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "AI is not available on this site. The bulletin component shows a built-in summary instead."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Manage AI connectors"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Settings saved."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "The settings could not be saved."
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Save changes"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Component"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Shortcode"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Copied"
+msgstr ""
+
+#: assets/build/admin.js:3
+msgid "Copy"
+msgstr ""
+
+#. translators: 1: block name, 2: widget category.
+#: assets/build/admin.js:4
+#, js-format
+msgid "In the block editor, add the “%1$s” block. In Elementor, find the same widget in the “%2$s” category."
+msgstr ""
+
+#: assets/build/admin.js:4
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/build/admin.js:4
+msgid "Sync"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "4 min ago".
+#: assets/build/admin.js:5
+#, js-format
+msgid "Data is up to date · last sync %s"
+msgstr ""
+
+#. translators: %s: relative time.
+#: assets/build/admin.js:6
+#, js-format
+msgid "Data is not updating · last successful sync %s"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Stored readings"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "From"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Sync now"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Clear cache"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "History"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Load past readings so charts and rankings for earlier dates are instant. Up to a month loads right away; longer periods load in the background."
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Days to load"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Loading in the background…"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Load history"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Source:"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Shortcodes & blocks"
+msgstr ""
+
+#: assets/build/admin.js:6
+msgid "Data & status"
 msgstr ""

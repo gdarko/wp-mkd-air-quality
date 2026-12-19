@@ -1,0 +1,9 @@
+.mkdaiq-fields {
+	display: grid;
+	gap: 16px;
+}
+
+/* Links inside previews must not navigate away from the editor. */
+.wp-block[data-type^="mkdaiq/"] a {
+	pointer-events: none;
+}

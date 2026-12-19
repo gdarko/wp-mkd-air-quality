@@ -1,0 +1,855 @@
+/*
+ * MKD Air Quality components. Everything is scoped under .mkdaiq and themed
+ * with custom properties, so themes can restyle with a few overrides:
+ *
+ *   .mkdaiq { --mkdaiq-accent: #6b21a8; --mkdaiq-radius: 6px; }
+ */
+
+.mkdaiq {
+	--mkdaiq-bg: #fff;
+	--mkdaiq-ink: #0b2a33;
+	--mkdaiq-muted: #4f6870;
+	--mkdaiq-line: #dde6e9;
+	--mkdaiq-soft: #f2f6f7;
+	--mkdaiq-accent: #0e5e6f;
+	--mkdaiq-radius: 18px;
+	--mkdaiq-lv: #9aa8ad;
+	--mkdaiq-lv-text: #fff;
+
+	box-sizing: border-box;
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: var(--mkdaiq-radius);
+	overflow: hidden;
+	font-size: 16px;
+	line-height: 1.5;
+	margin-block: 1em;
+}
+
+.mkdaiq--dark {
+	--mkdaiq-bg: #122127;
+	--mkdaiq-ink: #e6f0f2;
+	--mkdaiq-muted: #9db3ba;
+	--mkdaiq-line: #2a3f45;
+	--mkdaiq-soft: #0f1b20;
+	--mkdaiq-accent: #6fc3d1;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.mkdaiq--auto {
+		--mkdaiq-bg: #122127;
+		--mkdaiq-ink: #e6f0f2;
+		--mkdaiq-muted: #9db3ba;
+		--mkdaiq-line: #2a3f45;
+		--mkdaiq-soft: #0f1b20;
+		--mkdaiq-accent: #6fc3d1;
+	}
+}
+
+.mkdaiq *,
+.mkdaiq *::before,
+.mkdaiq *::after {
+	box-sizing: inherit;
+}
+
+.mkdaiq :where(h3, h4, p, ul, ol) {
+	margin: 0;
+	padding: 0;
+}
+
+.mkdaiq a {
+	color: inherit;
+}
+
+.mkdaiq button:focus-visible,
+.mkdaiq select:focus-visible,
+.mkdaiq a:focus-visible {
+	outline: 3px solid var(--mkdaiq-accent);
+	outline-offset: 2px;
+}
+
+/* Shared pieces -------------------------------------------------------- */
+
+.mkdaiq-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 18px 20px 0;
+}
+
+.mkdaiq-title {
+	font-size: 1.35em;
+	font-weight: 700;
+	line-height: 1.15;
+	color: inherit;
+}
+
+.mkdaiq-sub,
+.mkdaiq-source,
+.mkdaiq-empty {
+	color: var(--mkdaiq-muted);
+	font-size: 0.875em;
+}
+
+.mkdaiq-sub {
+	margin-top: 4px;
+}
+
+.mkdaiq-source {
+	padding: 14px 20px 16px;
+}
+
+.mkdaiq-empty {
+	padding: 16px 20px 0;
+}
+
+.mkdaiq-live {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8125em;
+	font-weight: 600;
+	color: var(--mkdaiq-muted);
+	white-space: nowrap;
+}
+
+.mkdaiq-live::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #2fbf71;
+	box-shadow: 0 0 0 4px rgb(47 191 113 / 20%);
+}
+
+.mkdaiq-pill {
+	display: inline-block;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--mkdaiq-lv);
+	color: var(--mkdaiq-lv-text);
+	font-weight: 700;
+	font-size: 0.9375em;
+	line-height: 1.3;
+}
+
+.mkdaiq-dot {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var(--mkdaiq-c);
+}
+
+.mkdaiq-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--mkdaiq-line);
+}
+
+.mkdaiq-seg {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 12px;
+	background: var(--mkdaiq-soft);
+}
+
+.mkdaiq-seg button,
+.mkdaiq-chips button {
+	min-height: 40px;
+	margin: 0;
+	font: inherit;
+	font-size: 0.875em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mkdaiq-seg button {
+	padding: 6px 12px;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--mkdaiq-muted);
+}
+
+.mkdaiq-seg button[aria-pressed="true"] {
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
+}
+
+.mkdaiq-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mkdaiq-chips button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 6px 10px;
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: 999px;
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	font-weight: 500;
+}
+
+.mkdaiq-chips button i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mkdaiq-c);
+	opacity: 0.25;
+}
+
+.mkdaiq-chips button[aria-pressed="true"] {
+	border-color: var(--mkdaiq-c);
+}
+
+.mkdaiq-chips button[aria-pressed="true"] i {
+	opacity: 1;
+}
+
+.mkdaiq-select {
+	min-height: 40px;
+	max-width: 100%;
+	padding: 0 10px;
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: 10px;
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	font: inherit;
+	font-size: 0.9375em;
+}
+
+.mkdaiq-fallback {
+	margin: 0;
+	padding: 16px 20px;
+	list-style: none;
+}
+
+.mkdaiq-fallback li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mkdaiq-fallback li i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--mkdaiq-lv);
+}
+
+.mkdaiq [data-error]::after {
+	content: attr(data-error);
+	display: block;
+	padding: 12px 20px;
+	color: var(--mkdaiq-muted);
+	font-size: 0.875em;
+}
+
+.mkdaiq.is-loading .mkdaiq-plot {
+	opacity: 0.5;
+	transition: opacity 0.2s;
+}
+
+/* Level colours (European Air Quality Index) --------------------------- */
+
+.mkdaiq-l1 { --mkdaiq-c: #50f0e6; }
+.mkdaiq-l2 { --mkdaiq-c: #50ccaa; }
+.mkdaiq-l3 { --mkdaiq-c: #f0e641; }
+.mkdaiq-l4 { --mkdaiq-c: #ff5050; }
+.mkdaiq-l5 { --mkdaiq-c: #960032; }
+.mkdaiq-l6 { --mkdaiq-c: #7d2181; }
+
+/* Station card --------------------------------------------------------- */
+
+.mkdaiq-station {
+	max-width: 520px;
+}
+
+.mkdaiq-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding: 8px 20px 4px;
+}
+
+.mkdaiq-gauge {
+	display: block;
+	width: 100%;
+	height: auto;
+	color: var(--mkdaiq-ink);
+}
+
+.mkdaiq-gauge__hub {
+	fill: var(--mkdaiq-bg);
+}
+
+.mkdaiq-verdict p {
+	margin-top: 8px;
+	color: var(--mkdaiq-muted);
+	font-size: 0.875em;
+}
+
+.mkdaiq-verdict b {
+	color: var(--mkdaiq-ink);
+}
+
+.mkdaiq-advice {
+	display: grid;
+	gap: 8px;
+	margin: 12px 20px 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--mkdaiq-lv) 14%, var(--mkdaiq-bg));
+	font-size: 0.875em;
+}
+
+.mkdaiq-advice b {
+	display: block;
+	color: var(--mkdaiq-muted);
+	font-size: 0.93em;
+	font-weight: 600;
+}
+
+.mkdaiq-pollutants {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	gap: 10px;
+	margin: 14px 0 0 !important;
+	padding: 0 20px !important;
+	list-style: none;
+}
+
+.mkdaiq-pollutants li {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--mkdaiq-soft);
+}
+
+.mkdaiq-pollutants li > span:first-child {
+	color: var(--mkdaiq-muted);
+	font-size: 0.8125em;
+	font-weight: 600;
+}
+
+.mkdaiq-pollutants b {
+	display: block;
+	font-size: 1.25em;
+	line-height: 1.2;
+}
+
+.mkdaiq-pollutants small {
+	color: var(--mkdaiq-muted);
+	font-size: 0.65em;
+	font-weight: 400;
+}
+
+.mkdaiq-meter {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 3px;
+	margin-top: 8px;
+}
+
+.mkdaiq-meter i {
+	height: 5px;
+	border-radius: 3px;
+	background: var(--mkdaiq-line);
+}
+
+.mkdaiq-meter i.is-on {
+	background: var(--mkdaiq-c);
+}
+
+@media (max-width: 420px) {
+
+	.mkdaiq-hero {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+	}
+
+	.mkdaiq-gauge {
+		max-width: 200px;
+	}
+}
+
+/* Compact badge -------------------------------------------------------- */
+
+.mkdaiq.mkdaiq-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	margin-block: 0.25em;
+	margin-inline-end: 0.25em;
+	padding: 3px 12px 3px 4px;
+	border-radius: 999px;
+	font-size: 14px;
+	line-height: 1.4;
+	vertical-align: middle;
+	text-decoration: none;
+}
+
+/*
+ * A badge shortcode alone on a line loses its paragraph (WordPress unwraps
+ * lone shortcodes), and block themes' auto margins do nothing for inline
+ * boxes: line the first badge of a run up with the content column instead.
+ */
+.is-layout-constrained > .mkdaiq-badge:first-child,
+.is-layout-constrained > :not(.mkdaiq-badge) + .mkdaiq-badge {
+	margin-inline-start: max(0px, calc((100% - var(--wp--style--global--content-size, 100%)) / 2)) !important;
+}
+
+a.mkdaiq.mkdaiq-badge:hover {
+	border-color: var(--mkdaiq-lv);
+}
+
+.mkdaiq-badge-dot {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--mkdaiq-lv);
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 35%);
+}
+
+.mkdaiq-badge-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mkdaiq-badge-level,
+.mkdaiq-badge small,
+.mkdaiq-station small {
+	color: var(--mkdaiq-muted);
+}
+
+.mkdaiq-badge abbr {
+	text-decoration: none;
+}
+
+/* Inline: no box, inherits the surrounding text. */
+.mkdaiq.mkdaiq-badge--inline {
+	gap: 0.4em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	overflow: visible;
+}
+
+.mkdaiq-badge--inline .mkdaiq-badge-dot {
+	width: 0.7em;
+	height: 0.7em;
+	box-shadow: none;
+}
+
+.mkdaiq-badge--inline .mkdaiq-badge-level,
+.mkdaiq-badge--inline small {
+	color: inherit;
+	opacity: 0.75;
+}
+
+/* Map ------------------------------------------------------------------ */
+
+.mkdaiq-stage {
+	position: relative;
+}
+
+.mkdaiq-canvas {
+	height: var(--mkdaiq-map-h, 480px);
+	background: var(--mkdaiq-soft);
+	font: inherit;
+}
+
+.mkdaiq .leaflet-container {
+	font: inherit;
+	font-size: 14px;
+}
+
+.mkdaiq-marker {
+	background: none;
+	border: 0;
+}
+
+.mkdaiq-pin {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border: 3px solid var(--mkdaiq-bg);
+	border-radius: 50%;
+	background: var(--mkdaiq-c);
+	color: var(--mkdaiq-t);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+	letter-spacing: -0.02em;
+}
+
+.mkdaiq-legend {
+	display: grid;
+	gap: 2px;
+	padding: 8px 10px;
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: 12px;
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	font-size: 12.5px;
+	line-height: 1.35;
+}
+
+.mkdaiq-legend div {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mkdaiq-legend i {
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+	background: var(--mkdaiq-c);
+}
+
+.mkdaiq-legend small {
+	color: var(--mkdaiq-muted);
+}
+
+.mkdaiq-home {
+	width: 34px;
+	height: 34px;
+	border: 2px solid rgb(0 0 0 / 20%);
+	border-radius: 4px;
+	background: #fff;
+	color: #333;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.mkdaiq-popup .leaflet-popup-content-wrapper {
+	border-radius: 14px;
+}
+
+.mkdaiq-popup .leaflet-popup-content {
+	margin: 12px 14px;
+	font: inherit;
+	font-size: 14px;
+	color: #0b2a33;
+}
+
+.mkdaiq-pop h4 {
+	margin: 0;
+	font-size: 16px;
+}
+
+.mkdaiq-pop p {
+	margin: 2px 0 6px !important;
+	color: #4f6870;
+	font-size: 13px;
+}
+
+.mkdaiq-pop table {
+	width: 100%;
+	margin: 6px 0 0;
+	border-collapse: collapse;
+}
+
+.mkdaiq-pop td {
+	padding: 3px 0;
+	border: 0;
+	border-top: 1px solid #dde6e9;
+}
+
+.mkdaiq-pop td:last-child {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* Chart ---------------------------------------------------------------- */
+
+.mkdaiq-plot {
+	position: relative;
+	padding: 8px 10px 4px;
+}
+
+.mkdaiq-svg {
+	display: block;
+	width: 100%;
+	touch-action: pan-y;
+}
+
+.mkdaiq-svg text {
+	fill: var(--mkdaiq-muted);
+	font-size: 12px;
+}
+
+.mkdaiq-grid {
+	stroke: var(--mkdaiq-line);
+}
+
+.mkdaiq-line line {
+	stroke-width: 2.2;
+	stroke-linecap: round;
+}
+
+.mkdaiq-line.is-single line {
+	stroke-width: 3;
+}
+
+.mkdaiq-cross {
+	stroke: var(--mkdaiq-ink);
+	stroke-dasharray: 3 3;
+}
+
+.mkdaiq-tip {
+	position: absolute;
+	top: 14px;
+	z-index: 2;
+	padding: 8px 10px;
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: 10px;
+	background: var(--mkdaiq-bg);
+	font-size: 13px;
+	white-space: nowrap;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+	pointer-events: none;
+}
+
+.mkdaiq-plot table.mkdaiq-fallback {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375em;
+}
+
+.mkdaiq-plot table.mkdaiq-fallback :where(th, td) {
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--mkdaiq-line);
+	text-align: left;
+}
+
+/* Ranking -------------------------------------------------------------- */
+
+.mkdaiq-rank-list {
+	margin: 8px 0 0 !important;
+	padding: 0 16px !important;
+	list-style: none;
+}
+
+.mkdaiq-rank-list li {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr) auto;
+	gap: 4px 10px;
+	align-items: center;
+	margin: 0;
+	padding: 9px 0;
+	border-top: 1px solid var(--mkdaiq-line);
+}
+
+.mkdaiq-rank-list li:first-child {
+	border-top: 0;
+}
+
+.mkdaiq-rank-no {
+	color: var(--mkdaiq-muted);
+	font-weight: 600;
+	text-align: right;
+}
+
+.mkdaiq-rank-name {
+	font-weight: 600;
+}
+
+.mkdaiq-rank-value {
+	font-weight: 700;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.mkdaiq-rank-value small {
+	color: var(--mkdaiq-muted);
+	font-weight: 400;
+}
+
+.mkdaiq-rank-bar {
+	grid-column: 2 / 4;
+	height: 6px;
+	border-radius: 3px;
+	background: var(--mkdaiq-soft);
+	overflow: hidden;
+}
+
+.mkdaiq-rank-bar i {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+	background: var(--mkdaiq-lv);
+}
+
+/* Clean air ------------------------------------------------------------ */
+
+.mkdaiq-clean-air {
+	container-type: inline-size;
+}
+
+.mkdaiq-near {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px solid var(--mkdaiq-line);
+	border-radius: 999px;
+	background: var(--mkdaiq-bg);
+	color: var(--mkdaiq-ink);
+	font: inherit;
+	font-size: 0.875em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mkdaiq-near[hidden] {
+	display: none;
+}
+
+.mkdaiq-near[aria-pressed="true"] {
+	border-color: var(--mkdaiq-accent);
+	background: var(--mkdaiq-accent);
+	color: var(--mkdaiq-bg);
+}
+
+.mkdaiq-near[disabled] {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.mkdaiq-notice {
+	margin: 12px 20px 0 !important;
+	padding: 10px 14px !important;
+	border-radius: 12px;
+	background: var(--mkdaiq-soft);
+	color: var(--mkdaiq-muted);
+}
+
+.mkdaiq-places {
+	margin: 8px 0 0 !important;
+	padding: 0 20px !important;
+	list-style: none;
+}
+
+.mkdaiq-places li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px 12px;
+	align-items: center;
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid var(--mkdaiq-line);
+}
+
+.mkdaiq-places li:first-child {
+	border-top: 0;
+}
+
+.mkdaiq-place-name {
+	font-weight: 700;
+}
+
+.mkdaiq-place-km {
+	color: var(--mkdaiq-muted);
+	font-weight: 400;
+}
+
+.mkdaiq-places .mkdaiq-pill {
+	justify-self: end;
+	padding: 3px 10px;
+	font-size: 0.8125em;
+}
+
+.mkdaiq-days {
+	display: flex;
+	gap: 3px;
+}
+
+.mkdaiq-days i {
+	width: 16px;
+	height: 10px;
+	border-radius: 3px;
+}
+
+.mkdaiq-days i.is-empty {
+	background: var(--mkdaiq-soft) !important;
+	box-shadow: inset 0 0 0 1px var(--mkdaiq-line);
+}
+
+.mkdaiq-place-note {
+	color: var(--mkdaiq-muted);
+	font-size: 0.8125em;
+	text-align: right;
+}
+
+.mkdaiq-legend-note {
+	padding: 4px 20px 0;
+	color: var(--mkdaiq-muted);
+	font-size: 0.8125em;
+}
+
+@container (max-width: 380px) {
+
+	.mkdaiq-places li {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.mkdaiq-place-note {
+		grid-column: 1 / -1;
+		text-align: left;
+	}
+}
+
+/* Bulletin ------------------------------------------------------------- */
+
+.mkdaiq-bulletin {
+	display: grid;
+	gap: 12px;
+	padding: 18px 20px 0;
+}
+
+.mkdaiq-bulletin p {
+	max-width: 68ch;
+}
+
+.mkdaiq-bulletin .mkdaiq-source {
+	padding: 0 0 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mkdaiq * {
+		transition: none !important;
+	}
+}

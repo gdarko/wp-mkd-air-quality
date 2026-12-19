@@ -1,0 +1,43 @@
+name: WordPress.org assets
+
+# Syncs the listing assets (.wordpress-org/) and readme.txt to WordPress.org between
+# releases, once the readme's Stable tag exists there. Releases publish them too.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.wordpress-org/**'
+      - 'readme.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    env:
+      SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+      SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+      SLUG: wp-mkd-air-quality
+    steps:
+      - uses: actions/checkout@v7
+      - name: Decide whether to sync
+        id: sync
+        run: |
+          stable="$(sed -n -E 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/Ip' readme.txt | head -n 1)"
+          if [[ -z "${SVN_USERNAME}" || -z "${SVN_PASSWORD}" ]]; then
+            echo "::notice::SVN_USERNAME or SVN_PASSWORD is not set; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif ! curl -sfo /dev/null "https://plugins.svn.wordpress.org/${SLUG}/tags/${stable}/"; then
+            echo "::notice::Stable tag ${stable} is not on WordPress.org yet; the release will publish the assets."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy assets and readme
+        if: steps.sync.outputs.run == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          IGNORE_OTHER_FILES: true

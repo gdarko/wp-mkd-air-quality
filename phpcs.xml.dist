@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<ruleset name="MKD Air Quality">
+	<description>WordPress coding standards, with PSR-4 file names and camelCase methods for the namespaced classes.</description>
+
+	<file>.</file>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/assets/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<exclude-pattern>/\.phpstan-cache/*</exclude-pattern>
+	<exclude-pattern>/\.phpunit\.cache/*</exclude-pattern>
+	<exclude-pattern>/data/stations.php</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress">
+		<!-- PSR-4 class files (src/Data/Sync.php), not class-sync.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Modern PHP: camelCase methods and properties in namespaced classes. -->
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase"/>
+		<!-- Short ternaries and match are fine on PHP 8.2. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+		<!-- Elementor's API is snake_case and Widget_Base methods are overridden. -->
+		<exclude name="WordPress.NamingConventions.ValidHookName"/>
+	</rule>
+
+	<!-- Enum methods use $this; PHPCompatibility does not know enums yet. -->
+	<rule ref="PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext">
+		<exclude-pattern>/src/Domain/*</exclude-pattern>
+	</rule>
+
+	<!-- Doc blocks carry generics (list<int>, array<string, mixed>) that are more precise than type hints. -->
+	<rule ref="Squiz.Commenting.FunctionComment.IncorrectTypeHint">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Named arguments such as `default:` read better than a synonym. -->
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Templates run inside a closure in Templates::render(), not in the global scope. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>/templates/*</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wp-mkd-air-quality"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="mkdaiq"/>
+				<element value="MKDAIQ"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

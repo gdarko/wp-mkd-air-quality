@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Syntax
+        run: |
+          failures=0
+          while IFS= read -r -d '' file; do
+            if ! output="$(php -l "${file}" 2>&1)"; then
+              echo "::error file=${file}::${output//$'\n'/ }"
+              failures=$((failures + 1))
+            fi
+          done < <(find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './tests/stubs/*' -print0)
+          (( failures == 0 ))
+      - run: composer install --no-interaction --no-progress
+      - name: Coding standards
+        run: vendor/bin/phpcs -q
+      - name: Static analysis
+        if: matrix.php == '8.4'
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - name: Unit tests
+        run: vendor/bin/phpunit
+
+  js:
+    name: TypeScript and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: bash tools/release-build.sh
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/wp-mkd-air-quality
+          # The slug predates the "wp" naming rule; WordPress.org keeps existing slugs.
+          ignore-codes: trademarked_term
