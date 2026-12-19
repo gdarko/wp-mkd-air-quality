@@ -56,7 +56,7 @@ final class Map extends AbstractComponent {
 	protected function fields(): Schema {
 		return new Schema(
 			$this->pollutantField( 'aqi', true ),
-			$this->stationsField( 'all' ),
+			$this->stationsField( 'all', array( 'station' ) ),
 			$this->dateField(),
 			new Field(
 				key: 'selector',

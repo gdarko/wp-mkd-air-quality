@@ -1,6 +1,6 @@
 {
   "name": "wp-mkd-air-quality",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Air quality from the Macedonian national monitoring network for WordPress.",
   "author": "Darko Gjorgjijoski",

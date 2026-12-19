@@ -29,4 +29,5 @@
 /phpunit.xml.dist
 /tsconfig.json
 /webpack.config.js
+/postcss.config.js
 /dist

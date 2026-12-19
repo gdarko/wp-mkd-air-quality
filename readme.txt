@@ -4,7 +4,7 @@ Tags: air quality, air pollution, macedonian, map, chart
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,11 @@ It uses the AI provider you connected under Settings → Connectors, so the prov
 
 == Changelog ==
 
+= 2.0.1 =
+* Fixed: themes that style post content through an ID or other strong selectors (news themes such as Zox News) no longer add bullets, indents, paragraph spacing or heading fonts inside the components.
+* Improved: the station card fills its column; on wide columns the pollutants sit beside the verdict and advice.
+* Improved: `station` works as well as `stations` in the map, ranking, bulletin and clean air shortcodes.
+
 = 2.0.0 =
 * Rebuilt from scratch for the new air quality portal (the old data service was shut down).
 * European Air Quality Index with the official levels, colours and health advice.
@@ -166,6 +171,9 @@ It uses the AI provider you connected under Settings → Connectors, so the prov
 * Initial Version
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+The components keep their look in news themes with strong content styles, and the station card uses wide columns.
 
 = 2.0.0 =
 The data service used by 1.x was shut down; 2.0 brings the plugin back with the new national portal. Requires PHP 8.2+ and WordPress 6.6+. Your 1.x shortcodes keep working.

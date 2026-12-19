@@ -29,6 +29,7 @@ $mkdaiq_level = $view['level'];
 	<?php if ( ! $view['has_data'] ) : ?>
 		<p class="mkdaiq-empty"><?php esc_html_e( 'This station has not reported data for this time.', 'wp-mkd-air-quality' ); ?></p>
 	<?php else : ?>
+		<div class="mkdaiq-station-body">
 		<div class="mkdaiq-hero">
 			<?php echo $view['gauge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers by Presenter::gauge(). ?>
 			<div class="mkdaiq-verdict">
@@ -65,6 +66,7 @@ $mkdaiq_level = $view['level'];
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
+		</div>
 	<?php endif; ?>
 
 	<?php if ( $view['attribution'] ) : ?>

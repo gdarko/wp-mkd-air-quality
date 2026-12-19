@@ -81,7 +81,7 @@ final class BulletinCard extends AbstractComponent {
 	 */
 	protected function fields(): Schema {
 		return new Schema(
-			$this->stationsField( 'all' ),
+			$this->stationsField( 'all', array( 'station' ) ),
 			new Field(
 				key: 'heading',
 				type: Field::BOOLEAN,

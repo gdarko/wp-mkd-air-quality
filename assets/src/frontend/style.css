@@ -54,13 +54,41 @@
 	box-sizing: inherit;
 }
 
-.mkdaiq :where(h3, h4, p, ul, ol) {
+/*
+ * Theme content styles (`.entry-content p`, `#content ul li`, heading fonts)
+ * must not reach into the components. The build raises every selector here
+ * by one ID level (tools/postcss-boost.js), so this reset outranks them, and
+ * the component rules below, being later in the file, still outrank it.
+ */
+.mkdaiq :where(h2, h3, h4, p, ul, ol, li, table, caption, th, td) {
 	margin: 0;
 	padding: 0;
+	border: 0;
+	width: auto;
+	overflow: visible;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+	text-align: inherit;
+	list-style: none;
+	background: none;
+	box-shadow: none;
 }
 
-.mkdaiq a {
+.mkdaiq :where(h2, h3, h4) {
+	font-weight: 700;
+}
+
+.mkdaiq :where(ul, ol, li)::marker {
+	content: none;
+}
+
+.mkdaiq a,
+a.mkdaiq {
 	color: inherit;
+	box-shadow: none;
+	background-image: none;
 }
 
 .mkdaiq button:focus-visible,
@@ -277,8 +305,10 @@
 
 /* Station card --------------------------------------------------------- */
 
+/* The card fills its column; from 720px wide, the pollutants move beside
+   the verdict and advice instead of stretching under them. */
 .mkdaiq-station {
-	max-width: 520px;
+	container-type: inline-size;
 }
 
 .mkdaiq-hero {
@@ -376,6 +406,34 @@
 
 .mkdaiq-meter i.is-on {
 	background: var(--mkdaiq-c);
+}
+
+@container (min-width: 720px) {
+
+	.mkdaiq-station-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-areas:
+			"hero pollutants"
+			"advice pollutants";
+		align-items: start;
+		column-gap: 4px;
+	}
+
+	.mkdaiq-hero {
+		grid-area: hero;
+	}
+
+	.mkdaiq-advice {
+		grid-area: advice;
+	}
+
+	.mkdaiq-pollutants {
+		grid-area: pollutants;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-self: center;
+		margin: 0 !important;
+	}
 }
 
 @media (max-width: 420px) {

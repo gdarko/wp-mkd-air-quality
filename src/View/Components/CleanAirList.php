@@ -121,7 +121,7 @@ final class CleanAirList extends AbstractComponent {
 				min: 1,
 				max: CleanAir::MAX_DAYS,
 			),
-			$this->stationsField( 'all', array(), __( 'Limit the search, e.g. to a region (Skopje, Western, Eastern). Empty or "all" searches the whole country.', 'wp-mkd-air-quality' ) ),
+			$this->stationsField( 'all', array( 'station' ), __( 'Limit the search, e.g. to a region (Skopje, Western, Eastern). Empty or "all" searches the whole country.', 'wp-mkd-air-quality' ) ),
 			new Field(
 				key: 'limit',
 				type: Field::INTEGER,

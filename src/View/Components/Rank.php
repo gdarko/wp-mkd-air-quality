@@ -76,7 +76,7 @@ final class Rank extends AbstractComponent {
 					),
 				),
 			),
-			$this->stationsField( 'all' ),
+			$this->stationsField( 'all', array( 'station' ) ),
 			$this->dateField(),
 			new Field(
 				key: 'order',
